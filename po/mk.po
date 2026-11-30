@@ -1,0 +1,408 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the vanilla-first-setup package.
+# stojkovskistefan <stefanstojkovski@gmail.com>, 2026.
+msgid ""
+msgstr ""
+"Project-Id-Version: vanilla-first-setup\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2025-03-07 10:11+0100\n"
+"PO-Revision-Date: 2026-11-30 00:51+0000\n"
+"Last-Translator: stojkovskistefan <stefanstojkovski@gmail.com>\n"
+"Language-Team: Macedonian <https://hosted.weblate.org/projects/vanilla-os/"
+"first-setup/mk/>\n"
+"Language: mk\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=n==1 || n%10==1 ? 0 : 1;\n"
+"X-Generator: Weblate 2026.12.dev0\n"
+
+#: data/org.vanillaos.FirstSetup.desktop.in:2
+msgid "Vanilla OS First Setup"
+msgstr "Почетно поставување на Vanilla OS"
+
+#: vanilla_first_setup/gtk/window.ui:25
+msgid "Back"
+msgstr "Назад"
+
+#: vanilla_first_setup/gtk/window.ui:39 vanilla_first_setup/gtk/window.ui:55
+msgid "Next"
+msgstr "Следно"
+
+#: vanilla_first_setup/gtk/logout.ui:12 vanilla_first_setup/gtk/done.ui:12
+msgid "Finished!"
+msgstr "Готово!"
+
+#: vanilla_first_setup/gtk/logout.ui:13
+msgid "Login to your new user"
+msgstr "Најавете се со новиот корисник"
+
+#: vanilla_first_setup/gtk/logout.ui:23
+msgid "Login Now"
+msgstr "Најави се сега"
+
+#: vanilla_first_setup/gtk/done.ui:13
+msgid "Your user account is ready to use"
+msgstr "Вашата корисничка сметка е подготвена за користење"
+
+#: vanilla_first_setup/gtk/done.ui:29
+msgid "Take a tour"
+msgstr "Запознај го системот"
+
+#: vanilla_first_setup/gtk/done.ui:40
+msgid "Exit"
+msgstr "Излези"
+
+#: vanilla_first_setup/gtk/progress.ui:9
+msgid "Progress"
+msgstr "Напредок"
+
+#: vanilla_first_setup/gtk/progress.ui:10
+msgid "Some steps still take some time"
+msgstr "Некои чекори уште траат"
+
+#: vanilla_first_setup/gtk/dialog.ui:6
+msgid "Showing Information"
+msgstr "Прикажување информации"
+
+#: vanilla_first_setup/gtk/conn-check.ui:12
+msgid "Checking Connection"
+msgstr "Проверка на врската"
+
+#: vanilla_first_setup/gtk/conn-check.ui:13
+msgid "Please wait until the connection check is done"
+msgstr "Почекајте додека не заврши проверката на врската"
+
+#: vanilla_first_setup/gtk/conn-check.ui:16
+msgid "Open Settings"
+msgstr "Отвори Поставки"
+
+#: vanilla_first_setup/gtk/theme.ui:13
+msgid "Color Scheme"
+msgstr "Шема на бои"
+
+#: vanilla_first_setup/gtk/theme.ui:14
+msgid "Choose a color scheme for your system"
+msgstr "Изберете шема на бои за системот"
+
+#: vanilla_first_setup/gtk/theme.ui:41
+msgid "Light Mode"
+msgstr "Светол режим"
+
+#: vanilla_first_setup/gtk/theme.ui:79
+msgid "Light"
+msgstr "Светол"
+
+#: vanilla_first_setup/gtk/theme.ui:88
+msgid "Dark Mode"
+msgstr "Темен режим"
+
+#: vanilla_first_setup/gtk/theme.ui:127
+msgid "Dark"
+msgstr "Темен"
+
+#: vanilla_first_setup/gtk/welcome.ui:39
+msgid "Make your choices, this wizard will take care of everything"
+msgstr "Изберете што сакате, а овој водич ќе се погрижи за сè друго"
+
+#: vanilla_first_setup/gtk/welcome.ui:52
+#: vanilla_first_setup/gtk/welcome-user.ui:21
+msgid "Start"
+msgstr "Започни"
+
+#: vanilla_first_setup/gtk/welcome.ui:62
+#: vanilla_first_setup/gtk/welcome-user.ui:31
+msgid "Accessibility"
+msgstr "Пристапност"
+
+#: vanilla_first_setup/gtk/welcome-user.ui:13
+msgid "Let's set up your user account"
+msgstr "Да ја поставиме Вашата корисничка сметка"
+
+#: vanilla_first_setup/gtk/user.ui:23
+msgid "Create User"
+msgstr "Создај корисник"
+
+#: vanilla_first_setup/gtk/user.ui:24
+msgid "Provide details for your user account"
+msgstr "Внесете ги податоците за Вашата корисничка сметка"
+
+#: vanilla_first_setup/gtk/user.ui:31
+msgid "Name"
+msgstr "Име"
+
+#: vanilla_first_setup/gtk/user.ui:38
+msgid "Username"
+msgstr "Корисничко име"
+
+#: vanilla_first_setup/gtk/user.ui:45
+msgid "Password"
+msgstr "Лозинка"
+
+#: vanilla_first_setup/gtk/user.ui:51
+msgid "Confirm Password"
+msgstr "Потврди лозинка"
+
+#: vanilla_first_setup/gtk/hostname.ui:13
+#: vanilla_first_setup/gtk/hostname.ui:21
+msgid "Device Name"
+msgstr "Име на уред"
+
+#: vanilla_first_setup/gtk/hostname.ui:14
+msgid "Name your device"
+msgstr "Дајте му име на уредот"
+
+#: vanilla_first_setup/gtk/hostname.ui:31
+msgid ""
+"Hostname can only contain lowercase alphanumeric characters (a-z), periods "
+"and hyphens, up to a maximum of 64 characters."
+msgstr ""
+"Името на уредот може да содржи само мали букви и цифри (a-z), точки и "
+"цртички, најмногу 64 знаци."
+
+#: vanilla_first_setup/gtk/language.ui:10
+#: vanilla_first_setup/views/language.py:36
+msgid "Language"
+msgstr "Јазик"
+
+#: vanilla_first_setup/gtk/language.ui:11
+msgid "Select your language"
+msgstr "Изберете јазик"
+
+#: vanilla_first_setup/gtk/location.ui:15
+msgid "Search keyboard layouts"
+msgstr "Барај распореди на тастатура"
+
+#: vanilla_first_setup/gtk/location.ui:24
+msgid "The search results are incomplete. Try refining your query."
+msgstr ""
+"Резултатите од пребарувањето се нецелосни. Обидете се да го прецизирате "
+"барањето."
+
+#: vanilla_first_setup/gtk/timezone.ui:11
+msgid "Date & Time"
+msgstr "Датум и време"
+
+#: vanilla_first_setup/gtk/timezone.ui:12
+msgid "Select your preferred timezone"
+msgstr "Изберете временска зона"
+
+#: vanilla_first_setup/gtk/timezone.ui:29
+msgid "Current timezone:"
+msgstr "Тековна временска зона:"
+
+#: vanilla_first_setup/gtk/timezone.ui:34
+msgid "not set"
+msgstr "не е поставена"
+
+#: vanilla_first_setup/gtk/keyboard.ui:10
+msgid "Keyboard Layout"
+msgstr "Распоред на тастатура"
+
+#: vanilla_first_setup/gtk/keyboard.ui:11
+msgid "Select all your preferred keyboard layouts"
+msgstr "Изберете ги сите распореди на тастатура што ги користите"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:15
+msgid "Applications"
+msgstr "Апликации"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:16
+msgid "Choose which applications to install."
+msgstr "Изберете кои апликации да се инсталираат."
+
+#: vanilla_first_setup/gtk/layout-applications.ui:30
+msgid "Core Applications"
+msgstr "Основни апликации"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:31
+#: vanilla_first_setup/gtk/layout-applications.ui:56
+msgid "Essential GNOME apps like Calendar or Document Viewer"
+msgstr "Неопходни GNOME апликации, како Календар или Прегледувач на документи"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:45
+msgid "Customize Core Applications"
+msgstr "Прилагоди основни апликации"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:55
+msgid "Browsers"
+msgstr "Прелистувачи"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:70
+msgid "Customize Browsers"
+msgstr "Прилагоди прелистувачи"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:80
+msgid "Common Utilities"
+msgstr "Вообичаени алатки"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:81
+msgid "Useful utilities to enhance your desktop experience"
+msgstr "Корисни алатки за подобро искуство на работната површина"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:95
+msgid "Customize Utilities"
+msgstr "Прилагоди алатки"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:105
+msgid "Office"
+msgstr "Канцеларија"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:106
+msgid "The LibreOffice suite"
+msgstr "Пакетот LibreOffice"
+
+#: vanilla_first_setup/gtk/layout-applications.ui:120
+msgid "Customize Office Applications"
+msgstr "Прилагоди канцелариски апликации"
+
+#: vanilla_first_setup/gtk/applications-dialog.ui:8
+msgid "Select Applications"
+msgstr "Избор на апликации"
+
+#: vanilla_first_setup/gtk/applications-dialog.ui:18
+msgid "Apply"
+msgstr "Примени"
+
+#: vanilla_first_setup/gtk/applications-dialog.ui:30
+msgid "Select the applications you want to install"
+msgstr "Изберете ги апликациите што сакате да ги инсталирате"
+
+#: vanilla_first_setup/window.py:74
+msgid "Setup failed: "
+msgstr "Поставувањето не успеа: "
+
+#: vanilla_first_setup/window.py:79
+msgid "Details"
+msgstr "Детали"
+
+#: vanilla_first_setup/window.py:85
+msgid "Error log"
+msgstr "Дневник на грешки"
+
+#: vanilla_first_setup/application.py:76
+msgid "Don't make any changes to the system."
+msgstr "Не прави никакви промени на системот."
+
+#: vanilla_first_setup/application.py:84
+msgid "Force the configure system mode, independant of group."
+msgstr ""
+"Присилно вклучи го режимот за конфигурирање на системот, без оглед на "
+"групата."
+
+#: vanilla_first_setup/application.py:92
+msgid "Force the regular mode, independant of group."
+msgstr "Присилно вклучи го обичниот режим, без оглед на групата."
+
+#: vanilla_first_setup/application.py:100
+msgid ""
+"Use the original equipment manufacturer mode with language, keyboard and "
+"timezone selection."
+msgstr ""
+"Користи го режимот за производители на опрема (OEM), со избор на јазик, "
+"тастатура и временска зона."
+
+#: vanilla_first_setup/views/conn_check.py:72
+msgid "No Internet Connection!"
+msgstr "Нема врска со интернет!"
+
+#: vanilla_first_setup/views/conn_check.py:73
+msgid "First Setup requires an active internet connection"
+msgstr "За почетното поставување е потребна активна врска со интернет"
+
+#: vanilla_first_setup/views/conn_check.py:79
+msgid "Connection available"
+msgstr "Врската е достапна"
+
+#: vanilla_first_setup/views/conn_check.py:80
+msgid "You have a working internet connection"
+msgstr "Имате исправна врска со интернет"
+
+#: vanilla_first_setup/views/keyboard.py:37
+msgid "Keyboard"
+msgstr "Тастатура"
+
+#: vanilla_first_setup/views/user.py:118
+msgid "Username cannot be empty."
+msgstr "Корисничкото име не може да биде празно."
+
+#: vanilla_first_setup/views/user.py:121
+msgid "Username cannot be longer than 32 characters."
+msgstr "Корисничкото име не може да биде подолго од 32 знаци."
+
+#: vanilla_first_setup/views/user.py:124
+msgid "Username cannot contain special characters or uppercase letters."
+msgstr "Корисничкото име не може да содржи посебни знаци или големи букви."
+
+#: vanilla_first_setup/views/user.py:128
+msgid "This username is already in use."
+msgstr "Ова корисничко име веќе се користи."
+
+#: vanilla_first_setup/views/locations.py:220
+msgid "Region"
+msgstr "Регион"
+
+#: vanilla_first_setup/views/locations.py:238
+msgid "Country"
+msgstr "Држава"
+
+#: vanilla_first_setup/views/locations.py:327
+msgid "Search results"
+msgstr "Резултати од пребарувањето"
+
+#: vanilla_first_setup/views/timezone.py:39
+msgid "Timezone"
+msgstr "Временска зона"
+
+#: vanilla_first_setup/views/welcome_user.py:45
+msgid "Hello {}!"
+msgstr "Здраво, {}!"
+
+#: vanilla_first_setup/views/progress.py:94
+msgid "Setting up the system"
+msgstr "Се поставува системот"
+
+#: vanilla_first_setup/views/progress.py:97
+msgid "Installing"
+msgstr "Се инсталира"
+
+#: vanilla_first_setup/core/timezones.py:92
+msgid "Europe"
+msgstr "Европа"
+
+#: vanilla_first_setup/core/timezones.py:93
+msgid "Asia"
+msgstr "Азија"
+
+#: vanilla_first_setup/core/timezones.py:94
+msgid "America"
+msgstr "Америка"
+
+#: vanilla_first_setup/core/timezones.py:95
+msgid "Africa"
+msgstr "Африка"
+
+#: vanilla_first_setup/core/timezones.py:96
+msgid "Antarctica"
+msgstr "Антарктик"
+
+#: vanilla_first_setup/core/timezones.py:97
+msgid "Pacific Ocean"
+msgstr "Тихи Океан"
+
+#: vanilla_first_setup/core/timezones.py:98
+msgid "Australia"
+msgstr "Австралија"
+
+#: vanilla_first_setup/core/timezones.py:99
+msgid "Atlantic Ocean"
+msgstr "Атлантски Океан"
+
+#: vanilla_first_setup/core/timezones.py:100
+msgid "Indian Ocean"
+msgstr "Индиски Океан"
+
+#: vanilla_first_setup/core/timezones.py:101
+msgid "Arctic"
+msgstr "Арктик"
