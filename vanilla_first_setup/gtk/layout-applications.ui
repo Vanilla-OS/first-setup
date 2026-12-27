@@ -125,6 +125,31 @@
                             </child>
                           </object>
                         </child>
+                        <child>
+                          <object class="AdwActionRow">
+                            <property name="title" translatable="yes">Input Methods</property>
+                            <property name="subtitle" translatable="yes">Input methods for non-Latin-script languages</property>
+                            <property name="activatable-widget">imes_switch</property>
+                            <child type="suffix">
+                              <object class="GtkSwitch" id="imes_switch">
+                                <property name="valign">3</property>
+                                <property name="active">true</property>
+                                <property name="focusable">false</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="imes_button">
+                                <property name="valign">3</property>
+                                <property name="icon-name">go-next-symbolic</property>
+                                <property name="sensitive">true</property>
+                                <property name="tooltip-text" translatable="yes">Customize Input Methods</property>
+                                <style>
+                                  <class name="flat"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
                       </object>
                     </child>
                   </object>

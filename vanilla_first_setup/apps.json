@@ -216,6 +216,101 @@
         }
     ],
 
+    "imes": {
+        "Framework": {
+            "name": "Fcitx 5",
+            "id": "org.fcitx.Fcitx5",
+            "forced": true
+        },
+        "Chinese": {
+            "lang": [
+                "zh_CN",
+                "zh_HK",
+                "zh_TW",
+                "zh_SG"
+            ],
+            "apps": [
+                {
+                    "name": "Chinese Addons",
+                    "id": "org.fcitx.Fcitx5.Addon.ChineseAddons"
+                },
+                {
+                    "name": "Rime for Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.Rime"
+                },
+                {
+                    "name": "Zhuyin For Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.Zhuyin",
+                    "active": false
+                },
+                {
+                    "name": "Chewing for Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.Chewing",
+                    "active": false
+                },
+                {
+                    "name": "McBopomofo for Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.McBopomofo",
+                    "active": false
+                },
+                {
+                    "name": "McFoxIM",
+                    "id": "org.fcitx.Fcitx5.Addon.McFoxIM",
+                    "active": false
+                }
+            ]
+
+        },
+        "Japanese": {
+            "lang": [
+                "ja_JP"
+            ],
+            "apps": [
+                {
+                    "name": "Mozc for Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.Mozc"
+                },
+                {
+                    "name": "SKK",
+                    "id": "org.fcitx.Fcitx5.Addon.Skk",
+                    "active": false
+                }
+            ]
+        },
+        "Korean": {
+            "lang": [
+                "ko_KR"
+            ],
+            "apps": [
+                {
+                    "name": "Hangul for Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.Hangul"
+                }
+            ]
+        },
+        "Vietnamese": {
+            "lang": [
+                "vi_VN"
+            ],
+            "apps": [
+                {
+                    "name": "Unikey",
+                    "id": "org.fcitx.Fcitx5.Addon.Unikey"
+                }
+            ]
+
+        },
+        "Others":{
+            "lang": [],
+            "apps": [
+                {
+                    "name": "M17N for Fcitx 5",
+                    "id": "org.fcitx.Fcitx5.Addon.M17N"
+                }
+            ]
+        }
+    },
+
     "deprecated": [
         {
             "name": "Document Viewer",

@@ -42,7 +42,21 @@ class VanillaApplicationsDialogMixin:
         self.finish_callback(self.apps)
 
     def build_apps(self):
-        for app in self.apps[self.category]:
+        category = self.apps[self.category]
+        if isinstance(category, dict):
+            for name, group in category.items():
+                self.add_app_group(name, applications.get_group_apps(group))
+            self.applications_group.set_visible(False)
+        else:
+            self.build_app_rows(self.applications_group, category)
+
+    def add_app_group(self, title, apps):
+        group = Adw.PreferencesGroup(title=title)
+        self.build_app_rows(group, apps)
+        self.applications_page.add(group)
+
+    def build_app_rows(self, group, apps):
+        for app in apps:
             apps_action_row = Adw.ActionRow(
                 title=app["name"],
             )
@@ -54,9 +68,10 @@ class VanillaApplicationsDialogMixin:
             apps_action_row.add_prefix(app_icon)
 
             app_switch = Gtk.Switch()
-            app_switch.set_active(True)
-            if "active" in app:
-                app_switch.set_active(app["active"])
+            app["active"] = applications.resolve_app_active(app)
+            app_switch.set_active(app["active"])
+            if app.get("forced", False):
+                app_switch.set_sensitive(False)
             app_switch.set_valign(Gtk.Align.CENTER)
             app_switch.set_focusable(False)
             app_switch.connect("state-set", self.on_switch_state_change, app["id"])
@@ -64,10 +79,10 @@ class VanillaApplicationsDialogMixin:
             apps_action_row.add_suffix(app_switch)
             apps_action_row.set_activatable_widget(app_switch)
 
-            self.applications_group.add(apps_action_row)
+            group.add(apps_action_row)
 
     def on_switch_state_change(self, widget, state, id):
-        for app in self.apps[self.category]:
+        for app in applications.iter_category_apps(self.apps[self.category]):
             if app["id"] == id:
                 app["active"] = state
                 break
@@ -77,6 +92,7 @@ class VanillaApplicationsInstallDialog(Adw.Window, VanillaApplicationsDialogMixi
     __gtype_name__ = "VanillaApplicationsInstallDialog"
 
     apply_button = Gtk.Template.Child()
+    applications_page = Gtk.Template.Child()
     applications_group = Gtk.Template.Child()
 
     def __init__(self, window, apps, category: str, finish_callback, **kwargs):
@@ -105,6 +121,7 @@ class VanillaApplicationsUninstallDialog(Adw.Window, VanillaApplicationsDialogMi
     __gtype_name__ = "VanillaApplicationsUninstallDialog"
 
     apply_button = Gtk.Template.Child()
+    applications_page = Gtk.Template.Child()
     applications_group = Gtk.Template.Child()
 
     def __init__(self, window, apps, category: str, finish_callback, **kwargs):
@@ -167,12 +184,13 @@ class VanillaLayoutApplicationsUpdate(Adw.Bin):
         result = subprocess.run("flatpak list --user --app --columns=application | jq -R . | jq -s .", shell=True, capture_output=True, text=True)
         installed_app_ids = json.loads(result.stdout)
 
-        categories = ["core", "browsers", "utilities", "office"]
+        categories = ["core", "browsers", "utilities", "office", "imes"]
         for category in categories:
-            for app in apps[category]:
+            for app in applications.iter_category_apps(apps[category]):
                 if app["id"] not in self.__seen_app_ids["install"]:
                     self.__seen_app_ids["install"].append(app["id"])
                     if app["id"] not in installed_app_ids:
+                        app["active"] = applications.resolve_app_active(app)
                         self.__apps["install"].append(app)
         for app in apps["deprecated"]:
             if app["id"] not in self.__seen_app_ids["uninstall"]:

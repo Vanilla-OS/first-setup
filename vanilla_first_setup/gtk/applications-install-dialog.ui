@@ -24,7 +24,7 @@
                     </object>
                 </child>
                 <child>
-                    <object class="AdwPreferencesPage">
+                    <object class="AdwPreferencesPage" id="applications_page">
                         <child>
                             <object class="AdwPreferencesGroup" id="applications_group">
                                 <property name="description" translatable="yes">Select the applications you want to install</property>

@@ -1,3 +1,4 @@
+import locale
 import requests
 import threading
 
@@ -37,6 +38,30 @@ def fetch_pixbuf_from_url(url: str):
 
     pixbuf_cache[url] = pixbuf
     return pixbuf
+
+def get_group_apps(group):
+    lang = group.get("lang")
+    apps = group["apps"] if "apps" in group else [group]
+    if lang is not None:
+        for app in apps:
+            app.setdefault("lang", lang)
+    return apps
+
+def iter_category_apps(category):
+    if isinstance(category, dict):
+        for group in category.values():
+            yield from get_group_apps(group)
+    else:
+        yield from category
+
+def resolve_app_active(app):
+    if app.get("forced", False):
+        return True
+    if "active" in app:
+        return app["active"]
+    if "lang" in app:
+        return locale.getlocale()[0] in app["lang"]
+    return True
 
 def set_app_icon_from_id_async(icon_widget, id: str):
     def fetch_icon_thread(widget, id: str):
