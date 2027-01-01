@@ -16,6 +16,7 @@
 
 import copy
 import json
+import locale
 import os
 import hashlib
 
@@ -30,6 +31,7 @@ class VanillaApplicationsInstallDialog(Adw.Window):
     __gtype_name__ = "VanillaApplicationsInstallDialog"
 
     apply_button = Gtk.Template.Child()
+    applications_page = Gtk.Template.Child()
     applications_group = Gtk.Template.Child()
 
     __apps = {}
@@ -67,7 +69,21 @@ class VanillaApplicationsInstallDialog(Adw.Window):
         self.__finish_callback(self.__apps)
 
     def __build_apps(self):
-        for app in self.__apps[self.__category]:
+        category = self.__apps[self.__category]
+        if isinstance(category, dict):
+            for name, group in category.items():
+                self.__add_app_group(name, applications.get_group_apps(group))
+            self.applications_group.set_visible(False)
+        else:
+            self.__build_app_rows(self.applications_group, category)
+
+    def __add_app_group(self, title, apps):
+        group = Adw.PreferencesGroup(title=title)
+        self.__build_app_rows(group, apps)
+        self.applications_page.add(group)
+
+    def __build_app_rows(self, group, apps):
+        for app in apps:
             apps_action_row = Adw.ActionRow(
                 title=app["name"],
             )
@@ -79,9 +95,10 @@ class VanillaApplicationsInstallDialog(Adw.Window):
             apps_action_row.add_prefix(app_icon)
 
             app_switch = Gtk.Switch()
-            app_switch.set_active(True)
-            if "active" in app:
-                app_switch.set_active(app["active"])
+            app["active"] = applications.resolve_app_active(app)
+            app_switch.set_active(app["active"])
+            if app.get("forced", False):
+                app_switch.set_sensitive(False)
             app_switch.set_valign(Gtk.Align.CENTER)
             app_switch.set_focusable(False)
             app_switch.connect("state-set", self.__on_switch_state_change, app["id"])
@@ -89,10 +106,10 @@ class VanillaApplicationsInstallDialog(Adw.Window):
             apps_action_row.add_suffix(app_switch)
             apps_action_row.set_activatable_widget(app_switch)
 
-            self.applications_group.add(apps_action_row)
+            group.add(apps_action_row)
 
     def __on_switch_state_change(self, widget, state, id):
-        for app in self.__apps[self.__category]:
+        for app in applications.iter_category_apps(self.__apps[self.__category]):
             if app["id"] == id:
                 app["active"] = state
                 break
@@ -110,6 +127,8 @@ class VanillaLayoutApplications(Adw.Bin):
     utilities_button = Gtk.Template.Child()
     office_switch = Gtk.Template.Child()
     office_button = Gtk.Template.Child()
+    imes_switch = Gtk.Template.Child()
+    imes_button = Gtk.Template.Child()
 
     __apps = {}
 
@@ -125,22 +144,33 @@ class VanillaLayoutApplications(Adw.Bin):
         with open(apps_file_path, "rb") as file:
             apps_file_digest = hashlib.file_digest(file, "sha256")
 
-        categories = ["core", "browsers", "utilities", "office"]
+        categories = ["core", "browsers", "utilities", "office", "imes"]
+        for category in categories:
+            for app in applications.iter_category_apps(self.__apps[category]):
+                app["active"] = applications.resolve_app_active(app)
         self.__seen_app_ids = {
             "apps_file_digest": apps_file_digest.hexdigest(),
-            "install": [app['id'] for category in categories for app in self.__apps[category]],
+            "install": [app['id'] for category in categories for app in applications.iter_category_apps(self.__apps[category])],
             "uninstall": []
         }
+
+        if not any(
+            locale.getlocale()[0] in (app.get("lang") or [])
+            for app in applications.iter_category_apps(self.__apps["imes"])
+        ):
+            self.imes_switch.set_active(False)
 
         self.core_switch.connect("state-set", self.__on_core_switch_state_change)
         self.browsers_switch.connect("state-set", self.__on_browsers_switch_state_change)
         self.utilities_switch.connect("state-set", self.__on_utilities_switch_state_change)
         self.office_switch.connect("state-set", self.__on_office_switch_state_change)
+        self.imes_switch.connect("state-set", self.__on_imes_switch_state_change)
 
         self.core_button.connect("clicked", self.__on_customize_button_clicked, "core")
         self.browsers_button.connect("clicked", self.__on_customize_button_clicked, "browsers")
         self.utilities_button.connect("clicked", self.__on_customize_button_clicked, "utilities")
         self.office_button.connect("clicked", self.__on_customize_button_clicked, "office")
+        self.imes_button.connect("clicked", self.__on_customize_button_clicked, "imes")
 
     def set_page_active(self):
         if not self.__already_setup_remote:
@@ -162,10 +192,12 @@ class VanillaLayoutApplications(Adw.Bin):
             enabled_categories.append("utilities")
         if self.office_switch.get_active():
             enabled_categories.append("office")
+        if self.imes_switch.get_active():
+            enabled_categories.append("imes")
 
         backend.clear_flatpak_deferred()
         for category in enabled_categories:
-            for app in self.__apps[category]:
+            for app in applications.iter_category_apps(self.__apps[category]):
                 if "active" not in app or app["active"]:
                     app_id = app["id"]
                     app_name = app["name"]
@@ -186,6 +218,9 @@ class VanillaLayoutApplications(Adw.Bin):
 
     def __on_office_switch_state_change(self, widget, state):
         self.office_button.set_sensitive(state)
+
+    def __on_imes_switch_state_change(self, widget, state):
+        self.imes_button.set_sensitive(state)
 
     def __on_customize_button_clicked(self, widget, app_type: str):
         dialog = None
