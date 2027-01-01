@@ -159,8 +159,6 @@ class VanillaLayoutApplications(Adw.Bin):
             for app in applications.iter_category_apps(self.__apps["imes"])
         ):
             self.imes_switch.set_active(False)
-            self.imes_switch.set_sensitive(False)
-            self.imes_button.set_sensitive(False)
 
         self.core_switch.connect("state-set", self.__on_core_switch_state_change)
         self.browsers_switch.connect("state-set", self.__on_browsers_switch_state_change)
